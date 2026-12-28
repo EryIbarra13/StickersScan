@@ -8,100 +8,82 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <!-- Pantalla 1: Login -->
-    <section id="view-login" class="card">
+  <main class="app-shell">
+    <section id="view-login" class="card stack">
       <img id="login-logo" class="logo hidden" alt="Logo del artista" />
       <h1 id="artist-title-login">Cargando...</h1>
       <form id="login-form" class="stack">
-        <label>
-          Correo
-          <input type="email" id="login-email" required placeholder="tu@correo.com" />
+        <label>Correo
+          <input id="login-email" type="email" required placeholder="tu@correo.com" />
         </label>
-        <label>
-          Contraseña
-          <input type="password" id="login-password" required placeholder="••••••••" />
+        <label>Contraseña
+          <input id="login-password" type="password" required placeholder="••••••••" />
         </label>
-        <button type="submit" class="btn primary">Entrar</button>
+        <button class="btn primary" type="submit">Entrar</button>
       </form>
-      <p class="muted">
-        ¿No tienes cuenta?
-        <button type="button" id="go-register" class="link-btn">Registro</button>
-      </p>
+      <p class="muted">¿No tienes cuenta? <button id="go-register" class="link-btn" type="button">Registro</button></p>
       <p id="auth-msg" class="msg"></p>
     </section>
 
-    <!-- Pantalla 2: Registro -->
-    <section id="view-register" class="card hidden">
+    <section id="view-register" class="card stack hidden">
       <h2>Crear cuenta</h2>
       <form id="register-form" class="stack">
-        <label>
-          Nombre o apodo
-          <input type="text" id="reg-name" required placeholder="Ej. Alex" />
+        <label>Nombre o apodo
+          <input id="reg-name" type="text" required placeholder="Ej. Alex" />
         </label>
-        <label>
-          Correo
-          <input type="email" id="reg-email" required placeholder="tu@correo.com" />
+        <label>Correo
+          <input id="reg-email" type="email" required placeholder="tu@correo.com" />
         </label>
-        <label>
-          Contraseña
-          <input type="password" id="reg-password" required minlength="6" placeholder="Mínimo 6 caracteres" />
+        <label>Contraseña
+          <input id="reg-password" type="password" minlength="6" required placeholder="Mínimo 6 caracteres" />
         </label>
-        <button type="submit" class="btn primary">Registrarme</button>
+        <button class="btn primary" type="submit">Registrarme</button>
       </form>
-      <button type="button" id="back-login" class="btn ghost">Volver a Entrar</button>
+      <button id="back-login" class="btn ghost" type="button">Volver a Entrar</button>
       <p id="reg-msg" class="msg"></p>
     </section>
 
-    <!-- Pantalla 3: Menú Principal -->
-    <section id="view-menu" class="card hidden">
+    <section id="view-menu" class="card stack hidden">
       <img id="menu-logo" class="logo hidden" alt="Logo del artista" />
-      <h1 id="artist-title-menu">Artista</h1>
+      <h2 id="artist-title-menu">Artista</h2>
       <p id="user-badge" class="muted"></p>
-      <div class="stack">
-        <button type="button" id="btn-album" class="btn primary">Álbum</button>
-        <button type="button" id="btn-scan" class="btn secondary">Escanear</button>
-        <button type="button" id="btn-logout" class="btn ghost">Salir</button>
+      <div class="row-actions">
+        <button id="btn-album" class="btn primary" type="button">Álbum</button>
+        <button id="btn-scan" class="btn secondary" type="button">Escanear</button>
+        <button id="btn-logout" class="btn ghost" type="button">Salir</button>
       </div>
     </section>
 
-    <!-- Vista Álbum -->
     <section id="view-album" class="card wide hidden">
       <div class="topbar">
         <div>
           <h2 id="album-title">Álbum</h2>
           <p id="album-progress" class="muted">0 / 0 desbloqueados</p>
         </div>
-        <button type="button" class="btn ghost back-menu">Salir</button>
+        <button class="btn ghost back-menu" type="button">Salir</button>
       </div>
+      <section id="loyalty-summary" class="loyalty-box"></section>
       <div id="album-grid" class="album-grid"></div>
     </section>
 
-    <!-- Vista Escanear -->
     <section id="view-scan" class="card hidden">
       <div class="topbar">
         <h2>Escanear sticker</h2>
-        <button type="button" class="btn ghost back-menu">Salir</button>
+        <button class="btn ghost back-menu" type="button">Salir</button>
       </div>
-
       <div class="camera-box">
-        <video id="camera-video" autoplay playsinline muted></video>
-        <div class="scan-guide">
-          <span>Alinea el sticker aquí</span>
-        </div>
+        <video id="camera-video" playsinline muted></video>
+        <div class="scan-guide">Alinea el sticker aquí</div>
       </div>
-
       <canvas id="frame-canvas" class="hidden"></canvas>
-      <p id="scan-status" class="msg">Apunta la cámara al sticker del artista...</p>
-
+      <p id="scan-status" class="msg"></p>
       <div class="row-actions">
-        <button type="button" id="toggle-camera" class="btn secondary">Reiniciar cámara</button>
-        <button type="button" id="manual-match-btn" class="btn ghost">Probar / Respaldo</button>
+        <button id="toggle-camera" class="btn secondary" type="button">Reintentar cámara</button>
+        <button id="manual-match-btn" class="btn ghost" type="button">Probar / Respaldo</button>
       </div>
-
       <div id="match-result" class="match-card hidden"></div>
     </section>
-  </div>
+  </main>
 
   <script src="/app.js"></script>
 </body>

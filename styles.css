@@ -144,10 +144,29 @@ input {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 12px;
+  align-items: start;
 }
 
 .sticker-card {
+  min-width: 0;
+  overflow: hidden;
   background: #101319;
   border-radius: 12px;
   padding: 8px;
-  border: 1px solid rgba(255,255,
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sticker-card img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: grayscale(100%) opacity(0.55);
+  transition: filter 0.35s ease;
+}

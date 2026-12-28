@@ -20,6 +20,7 @@ let cameraStream = null;
 let scanLoopId = null;
 let scanSession = 0;
 let references = [];
+let referenceError = '';
 
 const DEBUG = new URLSearchParams(window.location.search).has('debug');
 const MATCH_MIN = 0.62;    // parecido mínimo (máximo 1). Súbelo si confunde, bájalo si no detecta
@@ -61,6 +62,17 @@ function showView(name) {
 }
 
 function applyClientTheme(client) {
+  const root = document.documentElement.style;
+  if (client.bg_color) root.setProperty('--bg', client.bg_color);
+  if (client.card_color) root.setProperty('--card', client.card_color);
+  document.title = client.name;
+  if (client.welcome_text && !document.getElementById('welcome-text')) {
+    const welcome = document.createElement('p');
+    welcome.id = 'welcome-text';
+    welcome.className = 'muted';
+    welcome.textContent = client.welcome_text;
+    document.getElementById('artist-title-login').after(welcome);
+  }
   document.documentElement.style.setProperty('--primary', client.primary_color || '#18181b');
   document.documentElement.style.setProperty('--accent', client.accent_color || '#f97316');
   document.getElementById('artist-title-login').textContent = client.name;
@@ -284,6 +296,7 @@ function similarity(a, b) {
 
 // Calcula las referencias desde las imágenes del catálogo (ya no usa visual_hash)
 async function loadReferences() {
+  referenceError = stickersCatalog.length ? '' : 'el catálogo llegó vacío (revisa client_id y las políticas RLS de stickers)';
   const results = await Promise.all(stickersCatalog.map(async (sticker) => {
     try {
       const res = await fetch(sticker.image_url, { mode: 'cors', cache: 'reload' });
@@ -299,6 +312,8 @@ async function loadReferences() {
       return { sticker, vector: toVector(square, 0, 0, side, side) };
     } catch (err) {
       console.warn('No se pudo leer la imagen de', sticker.title, sticker.image_url, err);
+      const reason = err.name === 'TypeError' ? 'bloqueada por CORS o dirección inaccesible' : err.message;
+      referenceError = `${sticker.title}: ${reason}. URL: ${sticker.image_url}`;
       return null;
     }
   }));
@@ -389,7 +404,7 @@ async function startCamera() {
     if (!references.length) await loadReferences();
     if (session !== scanSession) return;
     if (!references.length) {
-      status.textContent = 'No se pudieron leer las imágenes del catálogo (revisa image_url y CORS).';
+      status.textContent = `No se pudieron leer las imágenes. ${referenceError}`;
       return;
     }
     status.textContent = 'Centra el sticker dentro del recuadro';
